@@ -264,4 +264,44 @@ Add startup validation checks
 - Readiness/Liveness Probe Failures
 - Networking Issues
 
+---
+
+# Getting Started
+
+You only need Docker. From the project root:
+
+```bash
+docker compose up --build
+```
+
+- Frontend: http://localhost:3000
+- Backend health: http://localhost:8000/health
+- Backend API docs: http://localhost:8000/docs
+
+Stop with `Ctrl+C`, then `docker compose down`.
+
+## Configuration
+
+The app starts without any configuration. To set backend values, copy
+`backend/.env.example` to `backend/.env`. That file is ignored by Git, so keep secrets there.
+
+`NEXT_PUBLIC_API_BASE_URL` is built into the frontend, so rebuild after changing it.
+With Docker Compose, set it in your shell or in a `.env` file in the project root.
+
+## Project Structure
+
+```text
+backend/app/
+  api/         HTTP endpoints
+  core/        settings and logging
+  kubernetes/  cluster inspectors (placeholder)
+  ai/          AI agent (placeholder)
+  services/    investigation orchestration (placeholder)
+  models/      response models
+frontend/src/
+  app/         pages and layout
+  components/  UI components
+  hooks/       React Query hooks
+  services/    API client
+  types/       shared TypeScript types
 ```
